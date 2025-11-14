@@ -1,0 +1,23 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Информация о билете{% endblock %}
+
+{% block content %}
+<h2>Информация о билете #{{ ticket.id }}</h2>
+<ul>
+    <li>ID билета: {{ ticket.id }}</li>
+    <li>Ряд: {{ ticket.row }}</li>
+    <li>Место: {{ ticket.seat }}</li>
+    <li>Номер билета: {{ ticket.number }}</li>
+    <li>Серия билета: {{ ticket.series }}</li>
+    <li>Базовая цена: {{ ticket.base_price }}</li>
+    <li>Итоговая цена: {{ ticket.final_price }}</li>
+    <li>ID сеанса: {{ ticket.session_ID }}</li>
+    <li>Тип билета: {{ ticket.type }}</li>
+    <li>Время сеанса: {{ ticket.session_ID.datetime|date:'d.m.Y H:i' }}</li>
+    <li>Название фильма: {{ ticket.session_ID.film.Film_name }}</li>
+    <li>Номер зала: {{ ticket.session_ID.Hall_number.Hall_number }}</li>
+</ul>
+<hr>
+<a href="?download" class="btn btn-primary">Скачать</a>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Документ{% endblock %}
+
+{% block content %}
+  <h2>Документы с информацией о билете</h2>
+<table class='table' >
+    <thead>
+        <tr>
+            <th>ID билета</th>
+            <th>Номер билета</th>
+            <th>Серия билета</th>
+            <th>Цена продажи</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ticket in ticketsinfo %}
+            <tr>
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.number }}</td>
+                <td>{{ ticket.series }}</td>
+                <td>{{ ticket.final_price }}</td>
+                <td><a href="{% url 'TicketDetail' ticket.id %}" target="_blank">Подробнее</a></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Нет данных</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

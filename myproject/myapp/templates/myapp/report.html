@@ -1,0 +1,32 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Отчет{% endblock %}
+
+{% block content %}
+  <h2>Годовой отчет о кассовых сборах</h2>
+<table class='table' >
+    <thead>
+        <tr>
+            <th>Название фильма</th>
+            <th>Страна</th>
+            <th>Год сеанса</th>
+            <th>Количество купленных билетов</th>
+            <th>Сумма продаж</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in report_data %}
+            <tr>
+                <td>{{ item.session_ID__film__Film_name }}</td>
+                <td>{{ item.session_ID__film__country__Country_name }}</td>
+                <td>{{ item.session_date }}</td>
+                <td>{{ item.total_tickets }}</td>
+                <td>{{ item.total_sales }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">Нет данных</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

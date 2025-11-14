@@ -1,0 +1,80 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Билет{% endblock %}
+
+{% block content %}
+
+<h2>Добавить билеты</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" name="add" class="btn btn-success">Добавить</button>
+</form>
+
+<hr>
+
+<h2>Список билетов</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ряд</th>
+            <th>Место</th>
+            <th>ID сеанса</th>
+            <th>Стоимость</th>
+            <th>Номер билета</th>
+            <th>Серия билета</th>
+            <th>Цена продажи</th>
+            <th>Тип билета</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ticket in tickets %}
+        <tr>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="id" value="{{ ticket.id }}">
+                <td>{{ ticket.id }}</td>
+
+                <td><input type="text" name="row" value="{{ ticket.row }}" class="form-control"></td>
+                <td><input type="text" name="seat" value="{{ ticket.seat }}" class="form-control"></td>
+
+                <td>
+                    <select name="session_ID" class="select2" style="min-width: 130px;">
+                    {% for session in sessions %}
+                        <option value="{{ session.Session_ID }}" {% if ticket.session_ID and ticket.session_ID.Session_ID == session.Session_ID %}selected{% endif %}>
+                            {{ session.Session_ID }}
+                        </option>
+                    {% endfor %}
+                    </select>
+                </td>
+
+                <td><input type="text" name="base_price" value="{{ ticket.base_price }}" class="form-control"></td>
+                <td><input type="text" name="number" value="{{ ticket.number }}" class="form-control"></td>
+                <td><input type="text" name="series" value="{{ ticket.series }}" class="form-control"></td>
+                <td><input type="text" name="final_price" value="{{ ticket.final_price }}" class="form-control" readonly></td>
+
+                <td>
+                    <select name="type" class="select2" style="min-width: 130px;">
+                    {% for tickettype in tickettypes %}
+                        <option value="{{ tickettype.ID_TicketType }}" {% if ticket.type and ticket.type.ID_TicketType == tickettype.ID_TicketType %}selected{% endif %}>
+                            {{ tickettype.name }}
+                        </option>
+                    {% endfor %}
+                    </select>
+                </td>
+
+
+                <td>
+                    <button type="submit" name="edit" class="btn btn-primary btn-sm">Сохранить</button>
+                    <button type="submit" name="delete" class="btn btn-danger btn-sm">Удалить</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+{% endblock %}

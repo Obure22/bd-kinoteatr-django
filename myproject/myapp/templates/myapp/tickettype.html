@@ -1,0 +1,45 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Тип билета{% endblock %}
+
+{% block content %}
+
+<h2>Добавить тип билета</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" name="add" class="btn btn-success">Добавить</button>
+</form>
+
+<hr>
+
+<h2>Список типов билета</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Скидка (в процентах)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tickettype in tickettypes %}
+        <tr>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="ID_TicketType" value="{{ tickettype.ID_TicketType }}">
+                <td>{{ tickettype.ID_TicketType }}</td>
+
+                <td><input type="text" name="name" value="{{ tickettype.name }}" class="form-control"></td>
+                <td><input type="text" name="discount" value="{{ tickettype.discount }}" class="form-control"></td>
+                <td>
+                    <button type="submit" name="edit" class="btn btn-primary btn-sm">Сохранить</button>
+                    <button type="submit" name="delete" class="btn btn-danger btn-sm">Удалить</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

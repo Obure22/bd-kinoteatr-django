@@ -1,0 +1,56 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Зал{% endblock %}
+
+{% block content %}
+
+<h2>Добавить залы</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" name="add" class="btn btn-success">Добавить</button>
+</form>
+
+<hr>
+
+<h2>Список залов</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Ряды</th>
+            <th>Мест в ряду</th>
+            <th>Формат показа</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for hall in halls %}
+        <tr>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="Hall_number" value="{{ hall.Hall_number }}">
+                <td>{{ hall.Hall_number }}</td>
+
+                <td><input type="text" name="Hall_name" value="{{ hall.Hall_name }}" class="form-control"></td>
+                <td><input type="text" name="rows" value="{{ hall.rows }}" class="form-control"></td>
+                <td><input type="text" name="seats_per_row" value="{{ hall.seats_per_row }}" class="form-control"></td>
+                <td>
+                  <select name="format" class="select2" style="min-width: 130px;">
+                    <option value="2D" {% if hall.format == "2D" %}selected{% endif %}>2D</option>
+                    <option value="3D" {% if hall.format == "3D" %}selected{% endif %}>3D</option>
+                  </select>
+                </td>
+
+                <td>
+                    <button type="submit" name="edit" class="btn btn-primary btn-sm">Сохранить</button>
+                    <button type="submit" name="delete" class="btn btn-danger btn-sm">Удалить</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

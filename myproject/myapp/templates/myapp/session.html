@@ -1,0 +1,65 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Сеанс{% endblock %}
+
+{% block content %}
+
+<h2>Добавить сеансы</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" name="add" class="btn btn-success">Добавить</button>
+</form>
+
+<hr>
+
+<h2>Список сеансов</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Номер зала</th>
+            <th>Дата и время</th>
+            <th>Фильм</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for session in sessions %}
+        <tr>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="Session_ID" value="{{ session.Session_ID }}">
+                <td>{{ session.Session_ID }}</td>
+
+                <td>
+                    <select name="Hall_number" class="select2" style="min-width: 130px;">
+                    {% for hall in halls %}
+                        <option value="{{ hall.Hall_number }}" {% if session.Hall_number and session.Hall_number.Hall_number == hall.Hall_number %}selected{% endif %}>
+                            {{ hall.Hall_number }}
+                        </option>
+                    {% endfor %}
+                    </select>
+                </td>
+                <td><input type="text" name="datetime" value="{{ session.datetime|date:'d.m.Y H:i' }}" class="form-control"></td>
+                <td>
+                    <select name="film" class="select2" style="min-width: 130px;">
+                    {% for film in films %}
+                        <option value="{{ film.Film_ID }}" {% if session.film and session.film.Film_ID == film.Film_ID %}selected{% endif %}>
+                            {{ film.Film_name }}
+                        </option>
+                    {% endfor %}
+                    </select>
+                </td>
+                <td>
+                    <button type="submit" name="edit" class="btn btn-primary btn-sm">Сохранить</button>
+                    <button type="submit" name="delete" class="btn btn-danger btn-sm">Удалить</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+{% endblock %}
